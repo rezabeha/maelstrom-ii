@@ -1,0 +1,19 @@
+# Local Python and Node dependencies
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+
+# Local audio and video renders
+*.so
+*.wav
+/movie/*.mp4
+/movie/takes.bin
+/movie/scene.json
+/movie/*.glsl
+/movie/map*.png
+/movie/sky*.png
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
