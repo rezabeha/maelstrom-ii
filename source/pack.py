@@ -24,8 +24,11 @@ for script in ['sprites','charset','vectors','gl','software','demo']:
     html=html.replace('<script src="'+script+'.js"></script>', '<script>\n'+js+'\n</script>')
 assert 'src="' not in html and 'url(art' not in html and 'fetch(' not in html and 'src=BITMAPS' in html
 with zipfile.ZipFile(d/'Maelstrom-II.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+    out.write('LICENSE', 'LICENSE')
     out.writestr('Maelstrom-II.html',html)
     out.writestr('Readme.txt',"""M A E L S T R O M   I I     /     I N   S T E R E O
+
+See LICENSE for software terms and asset exclusions.
 
 Extract Maelstrom-II.html and open it in a modern browser. All scenes,
 graphics, fonts, music and renderer source are inside that one file.
@@ -59,14 +62,13 @@ Second Orbit / 128 BPM / F sharp minor / 48 bars
 
 The optional Synth folder contains the score and instrument code.
 To render the music on Linux, open the Synth folder in a terminal.
-With a C++ compiler, FFmpeg, Python 3, NumPy and SciPy installed, run
+With g++, FFmpeg, Python 3, NumPy and SciPy installed, run
 
     mkdir -p dist
-    g++ -O3 -shared -fPIC source/osc.cpp -o /tmp/osc.so
     python3 source/score.py
 
-The synthesizer writes the 48 kHz stereo master to /tmp/orbit.wav
-and the listening copy to dist/second-orbit.mp3.
+The script builds its library and WAV master in private temporary
+directories and removes them after use. It saves dist/second-orbit.mp3.
 """)
     for file in ('score.py','osc.cpp'):
         out.write(Path('source')/file,'Synth/source/'+file)

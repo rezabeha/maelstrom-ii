@@ -60,18 +60,17 @@ From the project root, run `python3 source/pack.py` or `py -3 source/pack.py` on
 
 ## Optional production tools
 
-The following commands assume a Linux environment such as Ubuntu or WSL with Python 3, a C++ compiler and FFmpeg. Only the movie exporter needs Node.js, npm, Pillow and the Mesa EGL and OpenGL ES 3 libraries. Use a Python virtual environment for the Python packages.
+The following commands assume a Linux environment such as Ubuntu or WSL with Python 3, g++ and FFmpeg. Only the movie exporter needs Node.js, npm, Pillow and the Mesa EGL and OpenGL ES 3 libraries. Use a Python virtual environment for the Python packages.
 
 ### Music and font
 
 ```sh
 python3 -m pip install numpy scipy fonttools
-g++ -O3 -shared -fPIC source/osc.cpp -o /tmp/osc.so
 python3 source/score.py
 python3 source/lettering.py
 ```
 
-The score is **Second Orbit**, 48 bars at 128 BPM in F-sharp minor. Edit the chord sequence, patterns and melody in `source/score.py`. Edit oscillator waveforms, envelopes and filters in `source/osc.cpp`. The original scripts use fixed paths in /tmp for the synth library and the WAV master. Use a private development environment. The score script replaces `dist/second-orbit.mp3`, and the font script replaces `dist/lumen.woff`.
+The score is **Second Orbit**, 48 bars at 128 BPM in F-sharp minor. Edit the chord sequence, patterns and melody in `source/score.py`. Edit oscillator waveforms, envelopes and filters in `source/osc.cpp`. `score.py` compiles the library automatically. It uses separate private temporary directories for the library and WAV master and removes each after use. If your temporary filesystem disallows loading shared libraries, set `TMPDIR` to a private directory on a filesystem that allows it. The score script replaces `dist/second-orbit.mp3`, and the font script replaces `dist/lumen.woff`.
 
 ### Stereo movie
 
@@ -87,6 +86,12 @@ bash render.sh
 
 The sample is a silent three-second test with one second from each scene. The full movie is a 90-second, 2560×720 H.264 MP4 at 60 fps with stereo AAC, chapter markers and the left eye first. Each eye gets 1280×720 pixels. Allow about 1 GB for temporary scene data plus space for the output. The script leaves existing videos intact. Rename an earlier output before rendering again. If the graphics driver lacks multisampling, try `MSAA=0 bash render.sh`.
 
+## License
+
+The [MIT License](LICENSE) covers the software and its documentation. Keep the copyright and permission notices with copies or substantial portions of the software.
+
+The soundtrack, musical score (including `source/score.py`), artwork and fonts are excluded, even when embedded in code or packaged in the offline player. You need separate permission to reuse those materials unless another right applies.
+
 ## Release details
 
-The browser source, assets and production scripts in `dist` and `source` match the published Maelstrom II revision `a4f29e9cae6747b37f80f009b78ffd8e59f48ea8`. The movie exporter has been adapted for this source distribution with relative paths and a sample mode. The generated offline ZIP, temporary frames, hosting configuration and rendered movie are excluded from Git.
+The browser source and assets in `dist` are based on Maelstrom II revision `a4f29e9cae6747b37f80f009b78ffd8e59f48ea8`. The movie exporter has been adapted for this source distribution with relative paths and a sample mode. The generated offline ZIP, temporary frames, hosting configuration and rendered movie are excluded from Git.

@@ -1,7 +1,9 @@
 """Second Orbit — 48 bars in F sharp minor at 128 BPM.
-Run from the project root after building osc.cpp. Requires NumPy, SciPy and FFmpeg.
+Run from the project root with g++ installed. Requires NumPy, SciPy and FFmpeg.
 The hand-coded instruments, drum samples, effects and score are all original."""
 import ctypes as C, math, subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import numpy as np
 from scipy import signal as sg
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
@@ -13,7 +15,16 @@ N=48*16*st
 rng=np.random.default_rng(199302)
 rs=rng.random
 pi=np.pi
-osc=C.CDLL('/tmp/osc.so').voice
+def load_voice():
+    # On Linux the loaded library remains mapped after its file is removed.
+    source = Path(__file__).resolve().with_name('osc.cpp')
+    with TemporaryDirectory(prefix='maelstrom-lib-') as directory:
+        library = Path(directory).resolve() / 'osc.so'
+        subprocess.run(['g++', '-O3', '-shared', '-fPIC', str(source),
+                        '-o', str(library)], check=True)
+        return C.CDLL(str(library)).voice
+
+osc = load_voice()
 osc.argtypes=[C.c_void_p,C.c_int,C.c_int]+[C.c_double]*8
 osc.restype=None
 def zeros():return np.zeros((N,2),np.float32)
@@ -224,5 +235,7 @@ level=maximum_filter1d(abs(mix).max(axis=1),5100,mode='wrap',origin=2020)
 gain=uniform_filter1d(.83/np.maximum(level,.79),size=840,mode='wrap')
 mix*=gain[:,None]
 report('master',mix)
-wavfile.write('/tmp/orbit.wav',sr,(mix*32767).astype(np.int16))
-subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/orbit.wav','-codec:a','libmp3lame','-b:a','224k','-metadata','title=Second Orbit','-metadata','album=Maelstrom II','dist/second-orbit.mp3'],check=True)
+with TemporaryDirectory(prefix='maelstrom-wav-') as directory:
+    master = str(Path(directory).resolve() / 'orbit.wav')
+    wavfile.write(master,sr,(mix*32767).astype(np.int16))
+    subprocess.run(['ffmpeg','-v','error','-y','-i',master,'-codec:a','libmp3lame','-b:a','224k','-metadata','title=Second Orbit','-metadata','album=Maelstrom II','dist/second-orbit.mp3'],check=True)

@@ -1,5 +1,5 @@
 // Maelstrom — oscillator bank and two-pole state variable filter for the score.
-// Build from the project root with g++ -O3 -shared -fPIC source/osc.cpp -o /tmp/osc.so
+// score.py compiles this library in a private temporary directory.
 #include <cmath>
 #include <algorithm>
 using namespace std;
