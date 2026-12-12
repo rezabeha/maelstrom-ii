@@ -17,3 +17,6 @@ node_modules/
 # Desktop metadata
 .DS_Store
 Thumbs.db
+
+# Rebuild the self-contained download with source/pack.py
+/dist/Maelstrom-II.zip

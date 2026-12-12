@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080620">
+<title>Maelstrom II • In Stereo</title>
+<meta name="description" content="A thousand spinning cubes, nine chrome sprites and a knot of 234 vector balls, in real-time stereo 3D with an original synth score.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="lumen.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="art/vesper.png" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="art/vesper-tall.png" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="player" aria-label="Maelstrom II stereoscopic demo">
+ <div class="screen" id="screen">
+  <div id="stage">
+  <canvas id="show" aria-label="Maelstrom II. Nine chrome letters float over a fjord at sunset."></canvas>
+  <div class="scan" aria-hidden="true"></div>
+  <svg id="numeral" viewBox="0 0 434 106" aria-hidden="true">
+    <defs>
+      <linearGradient id="metal" x2="0" y2="1">
+       <stop stop-color="#fffbc1"/><stop offset=".13" stop-color="#fffde9"/><stop offset=".30" stop-color="#ffcf57"/><stop offset=".45" stop-color="#ff9225"/><stop offset=".485" stop-color="#b94b13"/><stop offset=".51" stop-color="#fffbac"/><stop offset=".68" stop-color="#ffcc42"/><stop offset=".86" stop-color="#f87913"/><stop offset="1" stop-color="#ffdc6d"/>
+      </linearGradient>
+      <g id="pinion">
+       <path fill="url(#metal)" d="M5 32h151l10 9H62zm58 16h102l7 8H101zm41 15h67l6 6h-42z"/>
+       <path fill="#fff8b0" d="M13 32h143l2 2H25zm54 16h98l2 2H75zm41 15h63l2 2h-56z"/>
+      </g>
+      <path id="roman" d="M184 6h43l-1 8-8 4-13 60 7 4-2 9h-44l2-9 8-4 13-60-7-4z"/>
+    </defs>
+    <use href="#pinion"/><use href="#pinion" transform="translate(434 0) scale(-1 1)"/>
+    <g stroke-linejoin="round">
+      <g stroke="#200d48" stroke-width="8"><use href="#roman" x="-3" y="4"/><use href="#roman" x="42" y="4"/></g>
+      <g fill="url(#metal)" stroke="#2b1446" stroke-width="6"><use href="#roman" x="-3"/><use href="#roman" x="42"/></g>
+      <g fill="url(#metal)" stroke="#ffed8f" stroke-width="2"><use href="#roman" x="-3"/><use href="#roman" x="42"/></g>
+      <path fill="#fff7a8" d="M188 17l5 4-12 54-6 4zM233 17l5 4-12 54-6 4z"/>
+      <path fill="#922a0a" opacity=".65" d="M213 18l-6 4-11 53 4 4zM258 18l-6 4-11 53 4 4z"/>
+    </g>
+  </svg>
+  <button id="start" title="Start demo with music (Space)" type="button">
+   <svg class="wings left" viewBox="0 0 55 24" aria-hidden="true"><use href="#wing"/></svg>
+   <span class="keyline"><span class="face"><svg viewBox="0 0 12 14" aria-hidden="true"><use href="#playIcon"/></svg><span id="startAction">Start demo</span></span></span>
+   <svg class="wings right" viewBox="0 0 55 24" aria-hidden="true"><use href="#wing"/></svg>
+  </button>
+  </div>
+  <div class="scrollbox" aria-hidden="true"><div class="copper"></div><canvas id="scroll"></canvas><canvas id="twin"></canvas></div>
+ </div>
+ <div class="deck">
+  <input id="seek" type="range" min="0" max="89.99" value="0" step="0.01" aria-label="Demo position" aria-valuetext="0 seconds">
+  <div class="transport">
+   <button id="toggle" aria-label="Play" title="Play (Space)" aria-keyshortcuts="Space">
+    <svg viewBox="0 0 16 16" class="playing"><path d="M3 1h4v14H3zM10 1h4v14h-4z"/></svg>
+    <svg viewBox="0 0 16 16" class="waiting"><use href="#playIcon" x="3" y="1"/></svg>
+   </button>
+   <div class="time" title="Second Orbit • 128 BPM"><span id="elapsed">0:00</span><span class="total"><i>/</i>1:30</span></div>
+  </div>
+  <nav aria-label="Scenes">
+   <button class="scene" type="button" aria-pressed="true" aria-keyshortcuts="1" title="Cube Matrix (1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m12 0 11 5.7v12.6L12 24 1 18.3V5.7zm0 2.8L4.9 6.5l7.1 3.7 7.1-3.7zM3.5 8.6v8.2l7.2 3.7v-8.2zm17 0-7.2 3.7v8.2l7.2-3.7z"/></svg>Cube Matrix
+   </button>
+   <button class="scene" type="button" aria-pressed="false" aria-keyshortcuts="2" title="Sprite Sinus (2)">
+    <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 9h2V5h2V3h2V1h4v2h2v4h2v6h2v3h2v-2h2v-4h2V7h2v6h-2v4h-2v2h-6v-2h-2v-4h-2V7H8V4H6v3H4v5H2v2H0z"/></svg>Sprite Sinus
+   </button>
+   <button class="scene" type="button" aria-pressed="false" aria-keyshortcuts="3" title="Vector Bloom (3)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 0h4v4h-4zM17 3h4v4h-4zM20 10h4v4h-4zM17 17h4v4h-4zM10 20h4v4h-4zM3 17h4v4H3zM0 10h4v4H0zM3 3h4v4H3zM9 9h6v6H9z"/></svg>Vector Bloom
+   </button>
+  </nav>
+  <div class="mix">
+   <button id="vrQuick" hidden type="button" title="Enter immersive VR">Enter VR</button>
+   <button id="viewMode" type="button" aria-label="3D view options" title="3D view options (D)" aria-expanded="false" aria-controls="views">
+     <svg viewBox="0 0 30 19" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h26v2h2v11h-2v2H18v-2h-2v-3h-2v3h-2v2H2v-2H0V4h2zM3 5v9h8V5zm16 0v9h8V5z"/></svg><span id="modeText">3D</span><i></i>
+   </button>
+   <button id="mute" aria-label="Mute" title="Mute (M)" aria-keyshortcuts="m">
+    <svg viewBox="0 0 24 22" aria-hidden="true">
+     <path d="M1 7h5V5h3V3h2V1h2v20h-2v-2H9v-2H6v-2H1z"/>
+     <path class="loud" d="M15 7h2v2h1v4h-1v2h-2zM18 3h2v2h2v3h1v6h-1v3h-2v2h-2v-3h2V6h-2z"/>
+     <path class="quiet" d="M15 7h2v2h2v2h1V9h2V7h2v3h-2v3h2v3h-2v-2h-2v-2h-1v2h-2v2h-2v-3h2v-3h-2z"/>
+    </svg>
+   </button>
+   <label id="volumeBox" title="Volume">
+    <div id="level" aria-hidden="true"></div>
+    <input aria-label="Volume" type="range" id="volume" min="0" max="100" step="1" value="70">
+   </label>
+   <button id="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen" aria-keyshortcuts="f">
+    <svg viewBox="0 0 22 22" class="enter"><path d="M1 1h8v3H4v5H1zm12 0h8v8h-3V4h-5zM1 13h3v5h5v3H1zm17 0h3v8h-8v-3h5z"/></svg>
+    <svg viewBox="0 0 22 22" class="exit"><path d="M1 6h5V1h3v8H1zm12-5h3v5h5v3h-8zM1 13h8v8H6v-5H1zm12 0h8v3h-5v5h-3z"/></svg>
+   </button>
+  </div>
+ </div>
+ <div id="views" hidden role="group" aria-label="Viewing mode">
+   <div class="viewHeading">3D View<button type="button" id="dismiss" aria-label="Close options"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 0 8 6 14 0 16 2 10 8 16 14 14 16 8 10 2 16 0 14 6 8 0 2Z"/></svg></button></div>
+   <button type="button" data-mode="mono" aria-pressed="true">Standard <small>2D</small></button>
+   <button type="button" data-mode="sbs" aria-pressed="false">Side by side <small>Left / right</small></button>
+   <button type="button" data-mode="cross" aria-pressed="false">Cross-eyed <small>Right / left</small></button>
+   <button type="button" data-mode="glasses" aria-pressed="false">Anaglyph <small>Red / cyan</small></button>
+   <button type="button" id="vr" hidden>Enter VR <small>Headset</small></button>
+   <label for="depth">Depth <output id="power">100%</output></label>
+   <input type="range" id="depth" aria-label="Stereo depth" min="20" max="155" step="5" value="100">
+   <div class="viewNote" id="viewNote">Choose a 3D mode to start playback.</div>
+   <a class="download" download href="Maelstrom-II.zip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 0h4v8h5l-7 7-7-7h5zM0 13h3v4h14v-4h3v7H0z"/></svg>Offline edition <small>ZIP</small></a>
+ </div>
+ <span id="status" role="status" aria-live="polite"></span>
+</main>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ <path id="playIcon" d="M0 0h2v1h2v1h2v2h2v1h2v1h2v2h-2v1H8v1H6v2H4v1H2v1H0z"/>
+ <linearGradient id="foil" x2="0" y2="1"><stop stop-color="#fffde3"/><stop offset=".28" stop-color="#ffe884"/><stop offset=".48" stop-color="#ffac4c"/><stop offset=".62" stop-color="#fff09c"/><stop offset="1" stop-color="#ff7450"/></linearGradient>
+ <path id="wing" fill="url(#foil)" d="M0 1h55v5H12V5H8V4H4V3H0zm16 8h39v5H28v-1h-4v-1h-4v-1h-4zm16 8h23v5H44v-1h-4v-1h-4v-1h-4z"/>
+</defs></svg>
+<script src="sprites.js"></script>
+<script src="charset.js"></script>
+<script src="vectors.js"></script>
+<script src="gl.js"></script>
+<script src="software.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

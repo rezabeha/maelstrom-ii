@@ -1,0 +1,19 @@
+;FFMETADATA1
+title=Maelstrom II • In Stereo
+album=Second Orbit
+comment=Full side-by-side stereo. Left eye first. Each view is 1280 x 720.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=30000
+title=Cube Matrix
+[CHAPTER]
+TIMEBASE=1/1000
+START=30000
+END=60000
+title=Sprite Sinus
+[CHAPTER]
+TIMEBASE=1/1000
+START=60000
+END=90000
+title=Vector Bloom

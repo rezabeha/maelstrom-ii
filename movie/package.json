@@ -1,0 +1,7 @@
+{
+  "name": "maelstrom-ii-movie",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional stereo frame exporter for Maelstrom II",
+  "dependencies": { "@napi-rs/canvas": "0.1.100" }
+}
